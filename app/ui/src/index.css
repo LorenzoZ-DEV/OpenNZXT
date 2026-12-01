@@ -1,0 +1,126 @@
+/* scansione classi limitata a ui/src: senza, Tailwind legge anche ui/dist e il CSS cambia a ogni build */
+@import "tailwindcss" source(".");
+/* varianti data-horizontal/data-vertical usate dallo slider */
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* token: vedi design-system/opennzxt/MASTER.md */
+@theme inline {
+    /* font di sistema: niente download, l'app funziona offline e con la CSP stretta */
+    --font-sans: system-ui, "Segoe UI", "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "Noto Sans Mono", monospace;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-warning: var(--warning);
+    --color-caution: var(--caution);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-label: var(--chart-label);
+    --color-chart-tooltip-background: var(--chart-tooltip-background);
+    --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+    --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* tema unico scuro (html.dark), quasi nero con un solo accento lime.
+   Contrasti sul card #1C1C1C: testo 15.2:1, secondario 6.6:1, lime 12.8:1, testo scuro su lime 13.8:1, controlli 3.2:1 */
+:root {
+    --background: #141414;
+    --foreground: #F2F2F2;
+    --card: #1C1C1C;
+    --card-foreground: #F2F2F2;
+    --popover: #1C1C1C;
+    --popover-foreground: #F2F2F2;
+    --primary: #B6F23A;
+    --primary-foreground: #141414;
+    --secondary: #262626;
+    --secondary-foreground: #F2F2F2;
+    --muted: #262626;
+    --muted-foreground: #A1A1A1;
+    --accent: #262626;
+    --accent-foreground: #F2F2F2;
+    --destructive: #F87171;
+    /* livelli temperatura CPU: giallo 10.9:1, arancione 7.9:1 sul card */
+    --warning: #FACC15;
+    --caution: #FB923C;
+    --border: #2E2E2E;
+    --input: #6B6B6B;
+    /* anello di focus chiaro: al 50% resta >= 3:1 sul card */
+    --ring: #E5E5E5;
+    /* card rounded-xl = 0.7rem, circa 11px */
+    --radius: 0.5rem;
+
+    /* grafici bklit: un solo accento, il resto neutro */
+    --chart-1: var(--primary);
+    --chart-2: var(--primary);
+    --chart-3: var(--primary);
+    --chart-4: var(--primary);
+    --chart-5: var(--primary);
+    --chart-line-primary: var(--chart-1);
+    --chart-line-secondary: var(--muted-foreground);
+    --chart-background: var(--card);
+    --chart-foreground: var(--muted-foreground);
+    --chart-foreground-muted: var(--muted-foreground);
+    --chart-label: var(--muted-foreground);
+    --chart-grid: var(--border);
+    --chart-crosshair: var(--input);
+    --chart-brush-border: var(--border);
+    --chart-tooltip-background: var(--popover);
+    --chart-tooltip-foreground: var(--popover-foreground);
+    --chart-tooltip-muted: var(--muted-foreground);
+    --chart-marker-background: var(--muted);
+    --chart-marker-border: var(--border);
+    --chart-marker-foreground: var(--foreground);
+    --chart-marker-badge-background: var(--foreground);
+    --chart-marker-badge-foreground: var(--background);
+    --chart-indicator-color: var(--foreground);
+    --chart-indicator-secondary-color: var(--background);
+    --chart-segment-background: color-mix(in oklab, var(--border) 25%, transparent);
+    --chart-segment-line: color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply font-sans;
+    }
+    /* CJK: solo font di sistema (la CSP blocca i font remoti) */
+    [lang="ja"] {
+        font-family: system-ui, "Segoe UI", "Noto Sans CJK JP", "Noto Sans JP", "Noto Sans CJK SC", sans-serif;
+    }
+    [lang="zh"] {
+        font-family: system-ui, "Segoe UI", "Noto Sans CJK SC", "Noto Sans SC", "Noto Sans CJK JP", sans-serif;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

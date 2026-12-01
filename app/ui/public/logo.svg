@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- OpenNZXT: arco di temperatura (270 gradi, aperto in basso) attorno a una ventola a tre pale -->
+  <path d="M6.81 25.19A13 13 0 1 1 25.19 25.19" stroke="#B6F23A" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#B6F23A">
+    <path id="pala" d="M16 16C13.6 13.2 13.4 9.2 16.4 6.8C18.9 8.6 19.6 12.6 16 16Z"/>
+    <use href="#pala" transform="rotate(120 16 16)"/>
+    <use href="#pala" transform="rotate(240 16 16)"/>
+    <circle cx="16" cy="16" r="2.4"/>
+  </g>
+</svg>

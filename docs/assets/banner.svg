@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">OpenNZXT</title>
+  <desc id="d">OpenNZXT logo: a 270 degree temperature arc around a three-blade fan, with the tagline "Open-source fan, pump and LCD control for NZXT Kraken coolers on Linux".</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1F1F1F" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="#141414"/>
+  <rect width="1280" height="320" rx="24" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1279" height="319" rx="24" fill="none" stroke="#2E2E2E"/>
+  <rect x="88" y="64" width="192" height="192" rx="40" fill="#1C1C1C" stroke="#2E2E2E" stroke-width="2"/>
+  <g transform="translate(104 80) scale(5)">
+    <path d="M6.81 25.19A13 13 0 1 1 25.19 25.19" fill="none" stroke="#B6F23A" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#B6F23A">
+      <path d="M16 16C13.6 13.2 13.4 9.2 16.4 6.8C18.9 8.6 19.6 12.6 16 16Z"/>
+      <path d="M16 16C13.6 13.2 13.4 9.2 16.4 6.8C18.9 8.6 19.6 12.6 16 16Z" transform="rotate(120 16 16)"/>
+      <path d="M16 16C13.6 13.2 13.4 9.2 16.4 6.8C18.9 8.6 19.6 12.6 16 16Z" transform="rotate(240 16 16)"/>
+      <circle cx="16" cy="16" r="2.4"/>
+    </g>
+  </g>
+  <text x="328" y="150" fill="#F2F2F2" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1">Open<tspan fill="#B6F23A">NZXT</tspan></text>
+  <text x="330" y="200" fill="#A1A1A1" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26">Fan, pump and LCD control for NZXT Kraken coolers on Linux</text>
+  <g font-family="ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, monospace" font-size="17" fill="#B6F23A">
+    <rect x="330" y="226" width="110" height="34" rx="17" fill="#B6F23A" fill-opacity="0.1" stroke="#B6F23A" stroke-opacity="0.4"/>
+    <text x="385" y="249" text-anchor="middle">liquidctl</text>
+    <rect x="452" y="226" width="80" height="34" rx="17" fill="#B6F23A" fill-opacity="0.1" stroke="#B6F23A" stroke-opacity="0.4"/>
+    <text x="492" y="249" text-anchor="middle">Rust</text>
+    <rect x="544" y="226" width="110" height="34" rx="17" fill="#B6F23A" fill-opacity="0.1" stroke="#B6F23A" stroke-opacity="0.4"/>
+    <text x="599" y="249" text-anchor="middle">Electron</text>
+    <rect x="666" y="226" width="80" height="34" rx="17" fill="#B6F23A" fill-opacity="0.1" stroke="#B6F23A" stroke-opacity="0.4"/>
+    <text x="706" y="249" text-anchor="middle">MIT</text>
+  </g>
+</svg>

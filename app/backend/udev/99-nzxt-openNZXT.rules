@@ -1,0 +1,4 @@
+# OpenNZXT: accesso non-root ai dispositivi NZXT (vendor 1e71) per il gruppo "users".
+# TAG+="uaccess" qui non funzionerebbe: viene applicato da 73-seat-late.rules, prima di questo file.
+# Installazione: vedi docs/compatibility.md (sezione "Desktop app requirements").
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="1e71", MODE="0660", GROUP="users"
