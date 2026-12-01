@@ -4,6 +4,7 @@
   "private": true,
   "description": "OpenNZXT: monitoraggio e controllo di ventola e pompa dei Kraken NZXT tramite liquidctl",
   "license": "MIT",
+  "repository": {"type": "git", "url": "git+https://github.com/LorenzoZ-DEV/OpenNZXT.git"},
   "main": "electron/main.js",
   "scripts": {
     "dev": "cargo build --release --manifest-path backend/Cargo.toml && electron . --dev",
