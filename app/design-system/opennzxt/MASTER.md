@@ -1,6 +1,6 @@
 # OpenNZXT: design system
 
-Riferimento unico per la UI di OpenNZXT, l'app desktop (Electron) che controlla un dissipatore
+Riferimento unico per la UI di OpenNZXT, l'app desktop (Tauri 2) che controlla un dissipatore
 NZXT Kraken Z73: ventole, pompa, display LCD e temperature.
 Le pagine in `design-system/opennzxt/pages/<pagina>.md`, se presenti, prevalgono su questo file.
 
@@ -38,7 +38,7 @@ I colori "In diretta" ed "Errore" si possono personalizzare dalle Impostazioni (
 
 **Regola:** nessun colore fuori da questa tabella. Eccezioni ammesse: i default hex dei colori
 personalizzabili in `App.tsx` (`<input type="color">` accetta solo hex), il logo SVG e `backgroundColor`
-della finestra in `electron/main.js` (ancora `#0F172A`: lampo all'avvio, da allineare a `#141414`).
+della finestra in `src-tauri/src/main.rs` (`#141414`).
 
 ## Tipografia
 

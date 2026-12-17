@@ -3,3 +3,4 @@ target/
 dist/
 *.db
 *.log
+app/src-tauri/gen/schemas/

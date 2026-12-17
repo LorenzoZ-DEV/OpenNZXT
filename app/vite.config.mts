@@ -4,7 +4,7 @@ import { defineConfig } from "vite"
 
 export default defineConfig({
   root: path.resolve(import.meta.dirname, "ui"),
-  // percorsi relativi: in produzione Electron carica index.html da file://
+  // percorsi relativi: funzionano sia con il dev server sia con ui/dist servito da Tauri
   base: "./",
   plugins: [tailwindcss()],
   resolve: {

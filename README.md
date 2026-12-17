@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Linux_only-B6F23A?labelColor=1C1C1C" alt="Platform: Linux only">
-  <img src="https://img.shields.io/badge/Electron-45-B6F23A?labelColor=1C1C1C&logo=electron&logoColor=white" alt="Electron 45">
+  <img src="https://img.shields.io/badge/Tauri-2-B6F23A?labelColor=1C1C1C&logo=tauri&logoColor=white" alt="Tauri 2">
   <img src="https://img.shields.io/badge/Rust-2024_edition-B6F23A?labelColor=1C1C1C&logo=rust&logoColor=white" alt="Rust 2024 edition">
   <img src="https://img.shields.io/badge/license-MIT-B6F23A?labelColor=1C1C1C" alt="License: MIT">
   <img src="https://img.shields.io/badge/tested_on-Kraken_Z73-B6F23A?labelColor=1C1C1C" alt="Tested on NZXT Kraken Z73">
@@ -72,8 +72,9 @@ The full table with USB IDs, liquidctl drivers and minimum versions is in [docs/
 |---|---|---|
 | Linux | any recent distribution | tested with the `nzxt_kraken3` kernel driver loaded |
 | [liquidctl](https://github.com/liquidctl/liquidctl) | 1.14 or newer for the Z73 (tested 1.16.0) | must be in `PATH` |
-| Rust / cargo | 1.85 or newer (edition 2024) | builds the `nzxtd` backend |
-| Node.js / npm | 22.12 or newer | Electron 45 and Vite 8 |
+| Rust / cargo | 1.85 or newer (edition 2024) | builds the `nzxtd` backend and the Tauri shell |
+| Node.js / npm | 22.12 or newer | Tauri CLI and Vite 8 |
+| WebKitGTK 4.1, GTK 3, libayatana-appindicator | distribution packages | webview and tray icon used by Tauri 2 |
 
 ## Installation
 
@@ -108,9 +109,8 @@ If the trigger does not apply the rule, unplug and replug the cooler's USB cable
 ```sh
 cd app
 npm install
-node node_modules/electron/install.js   # downloads the Electron binary (~270 MB)
-npm run build                           # runs cargo build --release for the backend, then vite build
-npm start
+npm run build   # cargo build --release for the backend, then tauri build --no-bundle (vite build + Rust shell)
+npm start       # runs src-tauri/target/release/opennzxt
 ```
 
 `npm run build` already builds the backend. To build only the backend:
@@ -119,7 +119,7 @@ npm start
 cargo build --release --manifest-path app/backend/Cargo.toml
 ```
 
-For development, `npm run dev` (inside `app/`) builds the backend and opens the window served by Vite with hot reload.
+For development, `npm run dev` (inside `app/`) builds the backend and runs `tauri dev`: the window is served by Vite with hot reload.
 
 ## Usage
 
@@ -146,9 +146,9 @@ Automatic control runs in the backend, so it keeps working while the window is h
 
 **Stress testing your curve.** OpenNZXT has no built-in stress test. To check how a profile reacts under load, run an external CPU load tool such as `stress-ng --cpu 0 --timeout 120s` and watch the CPU temperature colors, fan and pump duty in the app. Stop the load if the CPU stays in the red zone.
 
-**LCD (Z series).** Show the liquid temperature, upload a static image (PNG, JPG, BMP) or a GIF up to 20 MB, set brightness and rotate the content to match how the tubes are mounted. The cooler does not report what it is displaying, so the app shows the last value it sent and keeps a local change history (SQLite, `opennzxt.db` in Electron's user data folder).
+**LCD (Z series).** Show the liquid temperature, upload a static image (PNG, JPG, BMP) or a GIF up to 100 MB (it must still fit in about 24 MB once resized to the LCD resolution), set brightness and rotate the content to match how the tubes are mounted. The cooler does not report what it is displaying, so the app shows the last value it sent and keeps a local change history (SQLite, `opennzxt.db` in the `opennzxt` folder of the user config directory, e.g. `~/.config/opennzxt/`).
 
-**Tray.** Closing the window hides it to the system tray. Click the tray icon to reopen it, and use the tray menu to quit. Only one instance runs at a time.
+**Tray.** Closing the window hides it to the system tray. Use the tray menu to reopen it or to quit (on some Linux desktops clicking the icon also reopens it). Only one instance runs at a time.
 
 **Languages.** Pick a language on first launch. You can change it later from the selector in the sidebar.
 
@@ -156,13 +156,13 @@ Automatic control runs in the backend, so it keeps working while the window is h
 
 ```mermaid
 flowchart LR
-  UI["Electron + React<br>app/electron, app/ui"] <-->|"JSON, one object per line<br>stdin / stdout"| D["nzxtd (Rust)<br>app/backend"]
+  UI["Tauri + React<br>app/src-tauri, app/ui"] <-->|"JSON, one object per line<br>stdin / stdout"| D["nzxtd (Rust)<br>app/backend"]
   D -->|subprocess| L[liquidctl]
   L -->|USB| K[NZXT Kraken]
 ```
 
-- **`app/ui`**: React + Vite interface. It talks to Electron through a small preload bridge (`contextIsolation` and `sandbox` on).
-- **`app/electron`**: main process. Spawns `nzxtd`, restarts it if it exits, applies request timeouts and stores the LCD history.
+- **`app/ui`**: React + Vite interface. It talks to the Tauri shell through a small `invoke` shim in `ui/src/main.tsx` (`window.nzxt`).
+- **`app/src-tauri`**: Tauri 2 shell in Rust. Spawns `nzxtd`, restarts it if it exits, applies request timeouts, stores the LCD history and owns the window and tray.
 - **`app/backend`**: `nzxtd`, a Rust daemon. It validates every command (`status`, `set`, `cpu`, `auto`, `lcd`), serializes USB access and runs the automatic curves. It calls `liquidctl --vendor 1e71` and uses `--direct-access` for writes, because the `nzxt_kraken3` kernel driver blocks writes through hwmon.
 - **`opennzxt.py`**: legacy Python prototype (CLI plus a local web page). The desktop app does not use it.
 

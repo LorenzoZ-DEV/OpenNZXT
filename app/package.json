@@ -4,14 +4,17 @@
   "private": true,
   "description": "OpenNZXT: monitoraggio e controllo di ventola e pompa dei Kraken NZXT tramite liquidctl",
   "license": "MIT",
-  "repository": {"type": "git", "url": "git+https://github.com/LorenzoZ-DEV/OpenNZXT.git"},
-  "main": "electron/main.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LorenzoZ-DEV/OpenNZXT.git"
+  },
   "scripts": {
-    "dev": "cargo build --release --manifest-path backend/Cargo.toml && electron . --dev",
-    "build": "cargo build --release --manifest-path backend/Cargo.toml && vite build",
-    "start": "electron ."
+    "dev": "cargo build --release --manifest-path backend/Cargo.toml && tauri dev",
+    "build": "cargo build --release --manifest-path backend/Cargo.toml && tauri build --no-bundle",
+    "start": "src-tauri/target/release/opennzxt"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "d3-array": "^3.2.5",
@@ -27,12 +30,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/d3-array": "^3.2.2",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.2.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "electron": "^45.5.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"

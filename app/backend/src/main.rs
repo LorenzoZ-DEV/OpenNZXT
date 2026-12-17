@@ -10,9 +10,9 @@ use std::time::{Duration, Instant};
 
 const NOT_FOUND: &str = "Nessun dissipatore NZXT trovato (controlla cavo USB e permessi)";
 const TIMEOUT: Duration = Duration::from_secs(10);
-// shortcut: un'immagine/gif da 20 MB via USB bulk può superare i 10 s; ucciderla a metà lascia il display a metà, alzare se i trasferimenti scadono
-const UPLOAD_TIMEOUT: Duration = Duration::from_secs(60);
-const LCD_MAX_BYTES: u64 = 20 * 1024 * 1024;
+// shortcut: un'immagine/gif grande (ridimensionamento + USB bulk) può superare i 10 s; ucciderla a metà lascia il display a metà, alzare se i trasferimenti scadono
+const UPLOAD_TIMEOUT: Duration = Duration::from_secs(180);
+const LCD_MAX_BYTES: u64 = 100 * 1024 * 1024;
 static USB: Mutex<()> = Mutex::new(());
 // true mentre uno status è in corso o in attesa del mutex USB
 static STATUS_BUSY: AtomicBool = AtomicBool::new(false);
@@ -64,6 +64,10 @@ fn liquidctl(args: &[&str], timeout: Duration) -> Result<String, String> {
     let err = String::from_utf8_lossy(&out.stderr);
     if err.contains("no device matches") {
         return Err(NOT_FOUND.into());
+    }
+    // il limite vero è la memoria del display (~24 MB), controllato da liquidctl dopo il ridimensionamento
+    if err.contains("Max file size after resize") {
+        return Err("GIF troppo pesante per la memoria del display (24 MB dopo il ridimensionamento): riduci i fotogrammi".into());
     }
     let err = err.trim();
     Err(if err.is_empty() { format!("liquidctl terminato con {}", out.status) } else { err.to_string() })
@@ -241,7 +245,7 @@ fn lcd_file(mode: &str, path: Option<&str>) -> Result<String, String> {
         return Err("il percorso non è un file regolare".into());
     }
     if meta.len() > LCD_MAX_BYTES {
-        return Err("file troppo grande: massimo 20 MB".into());
+        return Err("file troppo grande: massimo 100 MB".into());
     }
     path.to_str().map(String::from).ok_or_else(|| "percorso del file non valido (non UTF-8)".into())
 }
@@ -307,11 +311,11 @@ fn main() {
         if line.trim().is_empty() {
             continue;
         }
-        // un thread per richiesta: un liquidctl appeso non blocca cpu e auto; le risposte escono fuori ordine, Electron le abbina per id
+        // un thread per richiesta: un liquidctl appeso non blocca cpu e auto; le risposte escono fuori ordine, la GUI le abbina per id
         std::thread::spawn(move || {
             let reply = handle(&line);
             let mut out = io::stdout().lock();
-            // errore di scrittura = Electron chiuso: il loop esce comunque su EOF di stdin
+            // errore di scrittura = GUI chiusa: il loop esce comunque su EOF di stdin
             let _ = writeln!(out, "{reply}").and_then(|_| out.flush());
         });
     }
@@ -483,7 +487,7 @@ mod tests {
         assert!(lcd_try("gif", s(&png)).unwrap_err().starts_with("estensione non valida"));
         assert!(lcd_try("static", json!("/etc/passwd")).unwrap_err().starts_with("estensione non valida"));
         assert!(lcd_try("static", s(&dir.join("manca.png"))).unwrap_err().starts_with("file non accessibile"));
-        assert_eq!(lcd_try("gif", s(&big)), Err("file troppo grande: massimo 20 MB".into()));
+        assert_eq!(lcd_try("gif", s(&big)), Err("file troppo grande: massimo 100 MB".into()));
         assert!(lcd_try("static", Value::Null).is_err());
 
         let cartella = dir.join("cartella.png");
